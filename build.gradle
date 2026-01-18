@@ -1,0 +1,81 @@
+plugins {
+    id 'java'
+}
+
+sourceCompatibility = 11
+targetCompatibility = 11
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // testImplementation 'org.junit.jupiter:junit-jupiter-api:5.7.0'
+    // testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.7.0'
+    implementation 'org.apache.xmlgraphics:batik-swing:1.16'
+    implementation 'org.apache.xmlgraphics:batik-dom:1.16'
+    implementation 'org.apache.xmlgraphics:batik-gvt:1.16'
+    implementation 'org.apache.xmlgraphics:batik-parser:1.16'
+    implementation 'org.apache.xmlgraphics:batik-util:1.16'
+    implementation 'org.apache.xmlgraphics:batik-awt-util:1.16'
+    // Ajoute d'autres modules si nécessaire
+}
+
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+        resources {
+            srcDirs = ['src/ressources']
+        }
+    }
+    test {
+        java {
+            srcDirs = ['tests']
+        }
+    }
+}
+
+task compileSource(type: JavaCompile) {
+    source = sourceSets.main.java
+    classpath = sourceSets.main.compileClasspath
+    destinationDir = file("$buildDir/classes/java/main")
+    options.encoding = 'UTF-8'
+}
+
+task runTestNolan(type: JavaExec) {
+    mainClass = 'tests.TestNolan'
+    classpath = sourceSets.test.runtimeClasspath + sourceSets.main.runtimeClasspath
+}
+
+task runTestLuis(type: JavaExec) {
+    mainClass = 'tests.TestLuis'
+    classpath = sourceSets.test.runtimeClasspath + sourceSets.main.runtimeClasspath
+}
+
+task runTestMazen(type: JavaExec) {
+    mainClass = 'tests.TestMazen'
+    classpath = sourceSets.test.runtimeClasspath + sourceSets.main.runtimeClasspath
+}
+
+task runTestVictor(type: JavaExec) {
+    mainClass = 'tests.TestVictor'
+    classpath = sourceSets.test.runtimeClasspath + sourceSets.main.runtimeClasspath
+}
+
+task runAllTests {
+    dependsOn runTestNolan, runTestVictor
+}
+
+task buildAll {
+    dependsOn compileSource, runAllTests
+}
+
+// Pour exécuter la classe Main
+task run(type: JavaExec) {
+    mainClass = 'Main'
+    classpath = sourceSets.main.runtimeClasspath
+}
